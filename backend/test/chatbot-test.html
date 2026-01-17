@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Test Interface</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+        .section h3 {
+            margin-top: 0;
+            color: #555;
+            border-bottom: 2px solid #007cba;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            background: #007cba;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #005a8b;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        .file-input {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 4px;
+        }
+        .file-input.dragover {
+            border-color: #007cba;
+            background: #f0f8ff;
+        }
+        .file-list {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        .loading {
+            display: none;
+            color: #007cba;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 Chatbot Test Interface</h1>
+        
+        <!-- Chat Section -->
+        <div class="section">
+            <h3>💬 Send Chat Message</h3>
+            <div class="form-group">
+                <label for="chatId">Chat ID (optional - leave empty to create new chat):</label>
+                <input type="text" id="chatId" placeholder="Enter chat ID or leave empty">
+            </div>
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <textarea id="message" placeholder="Type your message here...">What are the latest incidents in my system?</textarea>
+            </div>
+            <div class="form-group">
+                <label>Files (optional):</label>
+                <div class="file-input" id="fileDropZone">
+                    <p>Drop files here or click to select</p>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                </div>
+                <div id="fileList" class="file-list" style="display: none;"></div>
+            </div>
+            <button id="sendMessageBtn">Send Message</button>
+            <button id="clearFilesBtn">Clear Files</button>
+            <div class="loading" id="chatLoading">
+                Sending message...
+                <button id="reloadChatBtn" style="margin-left: 10px; padding: 5px 10px; font-size: 12px;">Reload</button>
+            </div>
+            <div id="chatResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- Chat Management Section -->
+        <div class="section">
+            <h3>📋 Chat Management</h3>
+            <button id="startNewChatBtn">Start New Chat</button>
+            <button id="getUserChatsBtn">Get User Chats</button>
+            <button id="getChatHistoryBtn">Get Chat History</button>
+            <div class="form-group" style="margin-top: 15px;">
+                <label for="manageChatId">Chat ID for History:</label>
+                <input type="text" id="manageChatId" placeholder="Enter chat ID">
+            </div>
+            <div class="loading" id="manageLoading">
+                Processing...
+                <button id="reloadManageBtn" style="margin-left: 10px; padding: 5px 10px; font-size: 12px;">Reload</button>
+            </div>
+            <div id="manageResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- Auth Testing Section -->
+        <div class="section">
+            <h3>🔐 Authentication Testing</h3>
+            <button id="checkAuthBtn">Check Auth Status</button>
+            <button id="authenticateGoogleBtn">Authenticate Google</button>
+            <button id="authenticateM365Btn">Authenticate M365</button>
+            <button id="logoutBtn">Logout</button>
+            <div class="loading" id="authLoading">
+                Processing...
+                <button id="reloadAuthBtn" style="margin-left: 10px; padding: 5px 10px; font-size: 12px;">Reload</button>
+            </div>
+            <div id="authResponse" class="response" style="display: none;"></div>
+        </div>
+
+        <!-- Debug Section -->
+        <div class="section">
+            <h3>🐛 Debug Information</h3>
+            <button id="clearAllResponsesBtn">Clear All Responses</button>
+            <button id="reloadPageBtn">Reload Page</button>
+            <button id="debugTokenBtn">Debug Token Info</button>
+            <div id="debugResponse" class="response" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="chatbot-test.js"></script>
+</body>
+</html>

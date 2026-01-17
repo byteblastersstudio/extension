@@ -1,0 +1,189 @@
+
+:root {
+  --circle-d-inactive: 7px;
+  --circle-d-active: 11px;
+  --half-inactive: calc(var(--circle-d-inactive) / 2);
+  --half-active: calc(var(--circle-d-active) / 2);
+  --step-gap: 12px; /* spacing between steps */
+}
+
+.progress-container {
+  display: flex;
+  justify-content: center;    /* center all circles */
+  align-items: center;
+  position: relative;
+  width: fit-content;         /* shrink-wrap to circles */
+  margin: 0 auto;             /* center container in parent */
+  height: var(--circle-d-active);
+  gap: var(--step-gap);       /* uniform gap between circles */
+}
+
+.progress {
+  position: absolute;
+  top: 50%;
+  left: var(--half-active);
+  transform: translateY(-50%);
+  height: 2px;
+  width: 0%; /* controlled via JS: (activeSteps-1)/(totalSteps-1)*100% */
+  background: linear-gradient(135deg, #374BA5 0%, #243C8A 100%);
+  z-index: 1;
+  transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.circle {
+  background: #FFFFFF;
+  width: var(--circle-d-inactive);
+  height: var(--circle-d-inactive);
+  border-radius: var(--half-inactive);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 2;
+}
+
+.circle.active {
+  /* three-stop gradient matching provided image */
+  background: linear-gradient(
+    149deg,
+    rgba(30, 0, 61, 1) 0%,
+    rgba(105, 65, 146, 1) 100%
+  );
+  width: var(--circle-d-active);
+  height: var(--circle-d-active);
+  border-radius: var(--half-active);
+  border: 0.3px solid #FFFFFF;
+  box-shadow: 0 0 8px rgba(55, 75, 165, 0.6);
+}
+
+.toggle-on {
+  background: radial-gradient(
+    circle at 50% 50%,
+    #6b7aff 0%,
+    #5a6eff 60%,
+    #5365e5 100%
+  );
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.continue-enabled {
+  background: linear-gradient(90deg, #4f6fff 0%, #3c5be5 100%);
+  border: 2px solid rgba(122, 162, 255, 0.4);
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(62, 79, 135, 0.3);
+}
+.card-shadow {
+  /* instead of a solid #121212, use a two-stop 135° gradient */
+ background: #3838380d;
+
+  /* 2) Backdrop‐blur so whatever is behind the card is blurred */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* 3) A subtle white border to catch light along the edge (optional) */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  /* 4) Your requested inset‐only box‐shadows: */
+  box-shadow:
+    inset 0px 0px 8.7px -2px #38373740,
+    inset 0px 0px 163.9px 59px rgba(76, 62, 135, 0.26);
+
+  /* 5) Rounded corners */
+  border-radius: 8px;
+}
+.service-tile, 
+/* if you’re still using the inline bg-[#252525], override it: */
+.bg-\[\\#252525\] {
+  background: linear-gradient(
+    135deg,
+    rgba(26, 34, 54, 1) 0%,    /* slightly lighter midnight blue */
+    rgba(19, 24, 38, 1) 100%   /* matching the darker shade */
+  ) !important;
+  /* keep your existing rounded corners, shadows, etc. */
+}
+.search-input {
+  width: 100%;
+  height: 37px;
+  border-radius: 19px;
+  border: 1.5px solid rgba(55, 62, 78, 1);
+  background: linear-gradient(
+    135deg,
+    rgba(19, 24, 38, 1) 0%,
+    rgba(22, 29, 48, 1) 100%
+  );
+  box-shadow: inset 0 0 0 5px rgba(26, 34, 54, 1);
+  padding-right: 12px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.select-multiple-note {
+  font-family: "Gilroy", sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-align: justify;
+  color: #AAAAAA;
+  margin-top: 8px;
+  align-self: flex-end;
+}
+
+.scrollable-container {
+  overflow-y: auto;
+}
+
+.scrollable-container::-webkit-scrollbar {
+  width: 12px;
+}
+
+.scrollable-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  margin: 4px 0;
+}
+
+.scrollable-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+}
+
+.scrollable-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.scrollable-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) rgba(255,255,255,0.05);
+}
+
+/* globals.css or ServicesChoosed.module.css */
+
+/* 6px track + thumb width */
+.customscrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+/* track is transparent (or you can give it a light color) */
+.customscrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* thumb is semi‑opaque and rounded */
+.customscrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(156,163,175,0.6); /* e.g. gray-400 @ 60% */
+  border-radius: 3px;
+  border: 1px solid transparent; /* optional: adds a bit of padding inside */
+}
+
+/* on hover you can darken the thumb */
+.customscrollbar {
+  scrollbar-width: none;                /* makes track ~8px default, but shrinks it */
+  scrollbar-color: rgba(156,163,175,0.6) transparent;
+}

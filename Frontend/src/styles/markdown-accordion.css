@@ -1,0 +1,121 @@
+/* Markdown Accordion Custom Styling */
+.markdown-accordion {
+  background: transparent;
+  font-family: "Sofia Pro", sans-serif;
+}
+
+.markdown-accordion .p-accordion-tab {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-accordion .p-accordion-header-link {
+  background: rgba(130, 99, 201, 0.1);
+  border: 1px solid rgba(130, 99, 201, 0.3);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: "Sofia Pro", sans-serif;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.markdown-accordion .p-accordion-header-link:hover {
+  background: rgba(130, 99, 201, 0.2);
+  border-color: rgba(130, 99, 201, 0.5);
+}
+
+.markdown-accordion .p-accordion-header-link:focus {
+  box-shadow: 0 0 0 0.2rem rgba(130, 99, 201, 0.25);
+}
+
+.markdown-accordion .p-accordion-tab-active .p-accordion-header-link {
+  background: rgba(130, 99, 201, 0.25);
+  border-color: #8263c9;
+}
+
+.markdown-accordion .p-accordion-content {
+  background: transparent;
+  border: none;
+  border-left: 2px solid rgba(130, 99, 201, 0.3);
+  margin-left: 0.5rem;
+  padding: 1rem 0 1rem 1rem;
+  color: #e1e1e1;
+  font-family: "Sofia Pro", sans-serif;
+}
+
+.markdown-accordion .p-accordion-toggle-icon {
+  color: #8263c9;
+}
+
+/* Ensure markdown content inside accordion looks good */
+.markdown-accordion-content .wmde-markdown {
+  color: #e1e1e1;
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 0.875rem;
+}
+
+.markdown-accordion-content .wmde-markdown h1,
+.markdown-accordion-content .wmde-markdown h2,
+.markdown-accordion-content .wmde-markdown h3,
+.markdown-accordion-content .wmde-markdown h4 {
+  color: #ffffff;
+  font-family: "Sofia Pro", sans-serif;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.markdown-accordion-content .wmde-markdown code {
+  background: rgba(14, 9, 24, 0.6);
+  border: 1px solid rgba(130, 99, 201, 0.2);
+  border-radius: 4px;
+  padding: 0.2rem 0.4rem;
+  color: #e1e1e1;
+  font-family: "Sofia Pro", sans-serif;
+}
+
+.markdown-accordion-content .wmde-markdown pre {
+  background: rgba(14, 9, 24, 0.8);
+  border: 1px solid rgba(130, 99, 201, 0.2);
+  border-radius: 8px;
+  font-family: "Sofia Pro", sans-serif;
+}
+
+.markdown-accordion-content .wmde-markdown pre code {
+  background: transparent;
+  border: none;
+}
+
+.markdown-accordion-content .wmde-markdown a {
+  color: #8263c9;
+}
+
+.markdown-accordion-content .wmde-markdown a:hover {
+  color: #a589e0;
+}
+
+/* Animation for accordion transitions */
+.markdown-accordion .p-accordion-content {
+  animation: accordion-slide-down 0.3s ease-out;
+}
+
+@keyframes accordion-slide-down {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .markdown-accordion .p-accordion-header-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .markdown-accordion .p-accordion-content {
+    padding: 0.75rem 0 0.75rem 0.75rem;
+  }
+}

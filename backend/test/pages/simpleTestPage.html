@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple LLM Query Tester</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        h1 { margin: 0 0 8px 0; color: #1a1a1a; font-size: 28px; }
+        h2 { margin: 0 0 16px 0; color: #2c3e50; font-size: 20px; }
+        p { margin: 0; color: #6c757d; font-size: 16px; }
+        
+        #queryInput {
+            width: 100%;
+            height: 200px;
+            padding: 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        #queryInput:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+        
+        .button-group {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 100px;
+        }
+        .button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .button.primary { background-color: #007bff; color: white; }
+        .button.primary:hover:not(:disabled) { background-color: #0056b3; }
+        .button.secondary { background-color: #6c757d; color: white; }
+        .button.secondary:hover:not(:disabled) { background-color: #545b62; }
+        .button.info { background-color: #17a2b8; color: white; }
+        .button.info:hover:not(:disabled) { background-color: #117a8b; }
+        
+        .result-area {
+            min-height: 200px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+        .placeholder {
+            color: #6c757d;
+            font-style: italic;
+            text-align: center;
+            padding: 40px 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .result-area.success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; }
+        .result-area.error { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        .result-area.info { background-color: #d1ecf1; border-color: #bee5eb; color: #0c5460; }
+        .loading { opacity: 0.7; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Simple LLM Query Tester</h1>
+        <p>Paste your dummy LLM query and test it with real handlers</p>
+    </div>
+
+    <div class="container">
+        <h2>Input LLM Query</h2>
+        <textarea id="queryInput" placeholder="Paste your LLM query JSON here...
+
+Example:
+{
+  &quot;dataCollectionNeeded&quot;: true,
+  &quot;answer&quot;: {
+    &quot;service_queries&quot;: [
+      {
+        &quot;service_type&quot;: &quot;datadog&quot;,
+        &quot;query_params&quot;: {
+          &quot;logs&quot;: {
+            &quot;query&quot;: &quot;ERROR&quot;,
+            &quot;limit&quot;: 10
+          }
+        }
+      }
+    ]
+  }
+}"></textarea>
+        
+        <div class="button-group">
+            <button id="testBtn" class="button primary">Test Query</button>
+            <button id="sampleBtn" class="button secondary">Load Sample</button>
+            <button id="clearBtn" class="button secondary">Clear</button>
+            <button id="statusBtn" class="button info">Check Status</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Test Results</h2>
+        <div id="results" class="result-area">
+            <div class="placeholder">No results yet. Test a query above.</div>
+        </div>
+    </div>
+
+    <script>
+        // Sample query
+        const SAMPLE_QUERY = {
+            dataCollectionNeeded: true,
+            answer: {
+                service_queries: [
+                    {
+                        service_type: "datadog",
+                        query_params: {
+                            logs: {
+                                query: "ERROR OR WARN",
+                                time_range: {
+                                    from: Date.now() - 3600000, // 1 hour ago
+                                    to: Date.now()
+                                },
+                                limit: 10
+                            }
+                        }
+                    },
+                    {
+                        service_type: "jira",
+                        query_params: {
+                            primary_search: {
+                                jql: "created >= -24h ORDER BY created DESC",
+                                fields: ["summary", "status", "priority"],
+                                max_results: 5
+                            }
+                        }
+                    }
+                ]
+            }
+        };
+
+        // Test query using Chrome extension messaging
+        async function testQuery() {
+            const queryInput = document.getElementById('queryInput');
+            const queryText = queryInput.value.trim();
+            
+            if (!queryText) {
+                showResult('❌ Please enter a query first', 'error');
+                return;
+            }
+
+            setLoading(true);
+            showResult('🧪 Testing query...', 'info');
+
+            try {
+                const query = JSON.parse(queryText);
+                
+                // Send message to background script to test query
+                const response = await chrome.runtime.sendMessage({
+                    type: 'test_llm_query',
+                    query: query
+                });
+                
+                if (response.success) {
+                    showResult(JSON.stringify(response, null, 2), 'success');
+                } else {
+                    showResult(`❌ Test failed: ${response.error}`, 'error');
+                }
+                
+            } catch (error) {
+                if (error.name === 'SyntaxError') {
+                    showResult(`❌ Invalid JSON: ${error.message}`, 'error');
+                } else {
+                    showResult(`❌ Test failed: ${error.message}`, 'error');
+                }
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // Load sample query
+        function loadSample() {
+            document.getElementById('queryInput').value = JSON.stringify(SAMPLE_QUERY, null, 2);
+            showResult('✅ Sample query loaded', 'info');
+        }
+
+        // Clear everything
+        function clearAll() {
+            document.getElementById('queryInput').value = '';
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="placeholder">No results yet. Test a query above.</div>';
+            resultsDiv.className = 'result-area';
+        }
+
+        // Check service status
+        async function checkStatus() {
+            setLoading(true);
+            showResult('🔍 Checking service status...', 'info');
+
+            try {
+                const response = await chrome.runtime.sendMessage({
+                    type: 'check_service_status'
+                });
+                
+                if (response.success) {
+                    let statusText = `Supported Services: ${response.data.supportedServices.join(', ')}\n\n`;
+                    statusText += 'Service Status:\n';
+                    
+                    for (const [service, status] of Object.entries(response.data.serviceStatus)) {
+                        const icon = status.available ? '✅' : '❌';
+                        const message = status.message ? ` - ${status.message}` : '';
+                        statusText += `${icon} ${service}: ${status.available ? 'Available' : 'Unavailable'}${message}\n`;
+                    }
+                    
+                    showResult(statusText, 'info');
+                } else {
+                    showResult(`❌ Failed to check status: ${response.error}`, 'error');
+                }
+                
+            } catch (error) {
+                showResult(`❌ Failed to check status: ${error.message}`, 'error');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // Show result in the results area
+        function showResult(content, type = '') {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.textContent = content;
+            resultsDiv.className = `result-area ${type}`;
+        }
+
+        // Set loading state
+        function setLoading(loading) {
+            const buttons = ['testBtn', 'sampleBtn', 'clearBtn', 'statusBtn'];
+            buttons.forEach(id => {
+                document.getElementById(id).disabled = loading;
+            });
+            
+            const testBtn = document.getElementById('testBtn');
+            if (loading) {
+                document.body.classList.add('loading');
+                testBtn.textContent = 'Testing...';
+            } else {
+                document.body.classList.remove('loading');
+                testBtn.textContent = 'Test Query';
+            }
+        }
+
+        // Add event listeners after DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('testBtn').addEventListener('click', testQuery);
+            document.getElementById('sampleBtn').addEventListener('click', loadSample);
+            document.getElementById('clearBtn').addEventListener('click', clearAll);
+            document.getElementById('statusBtn').addEventListener('click', checkStatus);
+            
+            console.log('🧪 Simple Test Page loaded');
+            console.log('This page sends messages to the background script to test queries');
+        });
+    </script>
+</body>
+</html>

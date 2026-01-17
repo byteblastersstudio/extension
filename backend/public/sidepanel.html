@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Mode - Context Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 100%;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .header .subtitle {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .status-bar {
+            background: white;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.active {
+            background: #4caf50;
+        }
+
+        .status-indicator.inactive {
+            background: #f44336;
+            animation: none;
+        }
+
+        .status-indicator.extracting {
+            background: #ff9800;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .status-text {
+            font-size: 12px;
+            color: #666;
+            flex: 1;
+        }
+
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .refresh-btn:hover {
+            background: #5568d3;
+        }
+
+        .refresh-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .info-card h2 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 12px;
+            text-align: right;
+            max-width: 60%;
+            word-break: break-word;
+        }
+
+        .quality-score {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .quality-score.high {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .quality-score.medium {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .quality-score.low {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .content-preview {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-state-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state-subtext {
+            font-size: 12px;
+            color: #bbb;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .metric-item {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .url-display {
+            background: #f5f5f5;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            word-break: break-all;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #667eea;
+            font-size: 12px;
+            padding: 16px;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #e0e0e0;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toggle Switch Styles */
+        .toggle-container {
+            background: white;
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toggle-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #667eea;
+        }
+
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+
+        .toggle-switch input:disabled + .toggle-slider {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Autonomous Mode</h1>
+            <div class="subtitle">Live Context Extraction</div>
+        </div>
+
+        <div class="toggle-container">
+            <div class="toggle-label">Enable Autonomous Mode</div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="autonomousModeToggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-indicator" id="statusIndicator"></div>
+            <div class="status-text" id="statusText">Initializing...</div>
+            <button class="refresh-btn" id="refreshBtn">Refresh</button>
+        </div>
+
+        <div class="content" id="content">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state-icon">📄</div>
+                <div class="empty-state-text">No context extracted yet</div>
+                <div class="empty-state-subtext">Navigate to a page to see extracted content</div>
+            </div>
+
+            <div id="contextDisplay" style="display: none;">
+                <!-- Page Info -->
+                <div class="info-card">
+                    <h2>📍 Page Information</h2>
+                    <div class="info-row">
+                        <div class="info-label">Title</div>
+                        <div class="info-value" id="pageTitle">-</div>
+                    </div>
+                    <div class="url-display" id="pageUrl">-</div>
+                </div>
+
+                <!-- Extraction Info -->
+                <div class="info-card">
+                    <h2>⚙️ Extraction Details</h2>
+                    <div class="info-row">
+                        <div class="info-label">Extractor Type</div>
+                        <div class="info-value">
+                            <span class="badge" id="extractorType">-</span>
+                        </div>
+                    </div>
+                    <div class="info-row" id="platformRow" style="display: none;">
+                        <div class="info-label">Platform</div>
+                        <div class="info-value">
+                            <span class="badge" id="platformName">-</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Timestamp</div>
+                        <div class="info-value" id="timestamp">-</div>
+                    </div>
+                </div>
+
+                <!-- Quality Metrics -->
+                <div class="info-card">
+                    <h2>📊 Quality Metrics</h2>
+                    <div class="info-row">
+                        <div class="info-label">Overall Score</div>
+                        <div class="info-value">
+                            <span class="quality-score" id="qualityScore">-</span>
+                        </div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-label">Text Length</div>
+                            <div class="metric-value" id="metricTextLength">-</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Text Ratio</div>
+                            <div class="metric-value" id="metricTextRatio">-</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Structure</div>
+                            <div class="metric-value" id="metricStructure">-</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Headers</div>
+                            <div class="metric-value" id="metricHeaders">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LLM Output -->
+                <div class="info-card">
+                    <h2>🤖 What LLM Will Receive</h2>
+                    <div class="info-row">
+                        <div class="info-label">Max Tokens (from env)</div>
+                        <div class="info-value" id="maxTokens">4000</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Original Length</div>
+                        <div class="info-value" id="originalLength">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Final Length (sent to LLM)</div>
+                        <div class="info-value" id="finalLength">-</div>
+                    </div>
+                    <div class="info-row" id="truncatedRow" style="display: none;">
+                        <div class="info-label">⚠️ Truncated</div>
+                        <div class="info-value">
+                            <span class="quality-score low" id="truncatedPercent">-</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Estimated Tokens</div>
+                        <div class="info-value" id="tokenCount">-</div>
+                    </div>
+                </div>
+
+                <!-- Content Preview -->
+                <div class="info-card">
+                    <h2>📝 Complete LLM Input</h2>
+                    <div class="info-row">
+                        <div class="info-label">Full context sent to LLM (scrollable)</div>
+                    </div>
+                    <div class="content-preview" id="contentPreview" style="max-height: 600px;">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="backend/sidepanel.bundle.js"></script>
+</body>
+</html>

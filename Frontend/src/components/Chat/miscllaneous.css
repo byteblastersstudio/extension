@@ -1,0 +1,78 @@
+ .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d7c7b5; border-radius: 999px; }
+        .custom-scrollbar { scrollbar-width: thin; scrollbar-color: #d7c7b5 transparent; }
+        .wmde-markdown { background: transparent; }
+        .wmde-markdown h2 { color: #3a2714; font-weight: 700; font-size: 1.125rem; margin: 1rem 0 0.5rem; letter-spacing: -0.2px; }
+        .wmde-markdown p { color: #2d2013; line-height: 1.7; }
+        .wmde-markdown ul { margin: .5rem 0 .5rem 1.25rem; }
+        .wmde-markdown li { margin: .25rem 0; }
+        .wmde-markdown table { width: 100%; border-collapse: collapse; background: #fffaf2; color: #1f1b16; }
+        .wmde-markdown table th,
+        .wmde-markdown table td { border: 1px solid #eadfce; padding: 0.35rem 0.5rem; }
+        .wmde-markdown table tr,
+        .wmde-markdown table tr:nth-child(2n) {
+          background-color: transparent !important;
+        }
+        .wmde-markdown pre,
+        .wmde-markdown code { background: #f7efe4; color: #2d2013; }
+        .secondary-greyscale-white { color: #FCFBFA; }
+
+        .typing-dots {
+          display: inline-flex;
+          gap: 3px;
+          margin-left: 4px;
+        }
+
+        .typing-dots div {
+          width: 6px;
+          height: 6px;
+          background-color: #d6983b;
+          border-radius: 50%;
+          opacity: 0.2;
+          animation: blink 1.4s infinite;
+        }
+
+        .typing-dots div:nth-child(1) {
+          animation-delay: 0s;
+        }
+        .typing-dots div:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+        .typing-dots div:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+
+        @keyframes blink {
+          0% { opacity: 0.2; transform: scale(.8); }
+          50% { opacity: 1; transform: scale(1); }
+          100% { opacity: 0.2; transform: scale(.8); }
+        }
+
+        /* Feedback icon shakes */
+        .feedback-like-anim {
+          display: inline-block;
+          animation: feedback-like-shake 60ms ease;
+          animation-fill-mode: both;
+        }
+
+        .feedback-dislike-anim {
+          display: inline-block;
+          animation: feedback-dislike-shake 60ms ease;
+          animation-fill-mode: both;
+        }
+
+        @keyframes feedback-like-shake {
+          0% { transform: translateY(0) rotate(0deg); }
+          20% { transform: translateY(-3px) rotate(-6deg); }
+          45% { transform: translateY(0) rotate(4deg); }
+          70% { transform: translateY(-2px) rotate(-3deg); }
+          100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        @keyframes feedback-dislike-shake {
+          0% { transform: translateY(0) rotate(0deg); }
+          20% { transform: translateY(3px) rotate(6deg); }
+          45% { transform: translateY(0) rotate(-4deg); }
+          70% { transform: translateY(2px) rotate(3deg); }
+          100% { transform: translateY(0) rotate(0deg); }
+        }

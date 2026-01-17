@@ -1,0 +1,246 @@
+.landing-container {
+  /* Fixed height for the extension popup */
+  min-height: 100vh;
+  /* Always at least 360px wide */
+  min-width: 360px;
+
+  /* Make it fill horizontal space but never go below min-width */
+  width: 100%;
+  /* Remove scrolling to fit everything in view */
+  overflow: hidden;
+
+  background-color: #0f0f2a;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+
+  /* Use flex so inner sections can align themselves */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* Reduce padding to save space */
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HERO / HEADER SECTION
+   ========================================== */
+
+.hero-section {
+  text-align: center;
+  /* Make sure it doesn't overflow horizontally */
+  max-width: 800px;
+  width: 100%;
+  margin-bottom: 12px;
+  flex-shrink: 0; /* keep this from collapsing if container's height is tight */
+}
+
+.powered {
+  font-size: 11px;
+  color: #7f7fd5;
+  margin-bottom: 4px;
+}
+
+.hero-title {
+  font-size: 1.5rem; /* Further reduced from 1.8rem */
+  font-weight: 700;
+  line-height: 1.0;
+  margin-bottom: 6px;
+}
+
+.hero-title .highlight {
+  background: linear-gradient(90deg, #ff6b9c, #ffd5e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 0.8rem;
+  color: #cccccc;
+  margin-bottom: 10px;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap; /* In case the window is narrow, buttons will stack */
+}
+
+.btn {
+  padding: 6px 12px; /* Further reduced */
+  font-size: 0.8rem; /* Further reduced */
+  border-radius: 30px;
+  cursor: pointer;
+  border: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.primary {
+  background-color: #7f5af0;
+  color: #ffffff;
+}
+
+.secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+/* ==========================================
+   CHAT PREVIEW SECTION
+   ========================================== */
+
+.chat-preview {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 8px; /* Further reduced */
+  flex-shrink: 0; /* keep this from collapsing */
+}
+
+.chat-window {
+  background-color: #1a1a40;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 360px; /* Further reduced */
+  padding: 8px; /* Further reduced */
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.chat-header {
+  font-weight: 600;
+  font-size: 0.8rem; /* Further reduced */
+  border-bottom: 1px solid #333355;
+  padding-bottom: 4px; /* Further reduced */
+  margin-bottom: 6px; /* Further reduced */
+  color: #e0e0ff;
+}
+
+.chat-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Single bot message bubble */
+.message.bot {
+  background-color: #2a2a60;
+  border-radius: 8px;
+  padding: 6px; /* Further reduced */
+  margin-bottom: 4px; /* Further reduced */
+  position: relative;
+  color: #f0f0f5;
+  font-size: 0.75rem; /* Further reduced */
+  line-height: 1.2;
+}
+
+.message.bot .timestamp {
+  position: absolute;
+  bottom: 2px;
+  right: 6px;
+  font-size: 0.7rem; /* Reduced from 0.75rem */
+  color: #aaaaaa;
+}
+
+/* Analysis bullet list */
+.analysis ul {
+  margin-left: 12px; /* Further reduced */
+  margin-bottom: 6px; /* Further reduced */
+  list-style-type: disc;
+  color: #cccccc;
+  font-size: 0.7rem; /* Further reduced */
+  line-height: 1.2;
+}
+
+/* "Generate RCA and suggest a fix" button wrapper */
+.action-button {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px; /* Further reduced */
+}
+
+.btn.action {
+  background-color: #ff6b9c;
+  color: #ffffff;
+  padding: 4px 10px; /* Further reduced */
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 0.7rem; /* Further reduced */
+}
+
+/* RCA Summary box */
+.rca-summary {
+  background-color: #2a2a60;
+  border-radius: 8px;
+  padding: 6px; /* Further reduced */
+  color: #e0e0e0;
+  font-size: 0.65rem; /* Further reduced */
+  line-height: 1.2;
+}
+
+.rca-summary h3 {
+  margin-top: 0;
+  margin-bottom: 4px; /* Further reduced */
+  font-size: 0.75rem; /* Further reduced */
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.rca-summary ul {
+  margin-left: 12px; /* Further reduced */
+  list-style-type: disc;
+}
+
+.rca-summary ul li {
+  margin-bottom: 2px; /* Further reduced */
+}
+
+/* ==========================================
+   FOOTER SECTION
+   ========================================== */
+
+.landing-footer {
+  text-align: center;
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+
+  /* Push footer to the bottom if there's extra vertical space */
+  margin-top: auto;
+  padding-top: 8px; /* Further reduced */
+  border-top: 1px solid #333355;
+  flex-shrink: 0;
+}
+
+.btn.tertiary {
+  background: transparent;
+  border: 1px solid #7f5af0;
+  color: #7f5af0;
+  padding: 4px 12px; /* Further reduced */
+  border-radius: 20px;
+  margin-bottom: 4px; /* Further reduced */
+  font-weight: 500;
+  font-size: 0.7rem; /* Further reduced */
+}
+
+.landing-footer .footer-text {
+  font-size: 0.65rem; /* Further reduced */
+  color: #9999aa;
+  margin-bottom: 2px; /* Further reduced */
+}
+
+.version {
+  font-size: 0.6rem; /* Further reduced */
+  color: #555577;
+}

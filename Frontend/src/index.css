@@ -1,0 +1,275 @@
+/*
+@import "tailwindcss";
+
+
+
+@utility top-10 {
+  top: calc(var(--spacing) * 16);
+} */
+@import "./sofia-pro-font.css";
+@import "tailwindcss";
+
+@layer utilities {
+  .top-10 {
+    top: calc(var(--spacing) * 16);
+  }
+}
+
+:root {
+  --chat-md-surface: #fffaf2;
+  --chat-md-text: #1d1b19;
+  --chat-md-strong: #1d1b19;
+  --chat-md-muted: #6f5a47;
+}
+
+[data-theme="dark"] {
+  --chat-md-surface: #1e1e1e;
+  --chat-md-text: #e3dfd6;
+  --chat-md-strong: #f5efe6;
+  --chat-md-muted: #cfc8bd;
+}
+
+.history-tabview .p-tabview-nav-container {
+  padding: 0 2rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.history-tabview .p-tabview-nav {
+  background: transparent;
+  border: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0.15rem 0 0.1rem;
+  margin-bottom: -2px;
+  justify-content: flex-start;
+  border-bottom: 1px solid #e5ddd3;
+}
+
+.history-tabview .p-tabview-nav li {
+  margin: 0;
+  list-style: none;
+}
+
+.history-tabview .p-tabview-nav li .p-tabview-nav-link {
+  position: relative;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #9c8770;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.history-tabview .p-tabview-nav li .p-tabview-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.history-tabview .p-tabview-nav li .p-tabview-nav-link:hover {
+  color: #3a2714;
+}
+
+.history-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+  color: #1f1b16;
+}
+
+.history-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link::after {
+  background: #1f1b16;
+}
+
+.history-tabview .p-tabview-nav li .p-tabview-nav-link:focus-visible {
+  box-shadow: none;
+  outline: 2px solid #f5d8b0;
+  outline-offset: 4px;
+}
+
+.history-tabview .p-tabview-ink-bar {
+  display: none;
+}
+
+.history-tabview .p-tabview-panels {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+
+.history-tabview .p-tabview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chat-scroll-region {
+  --chat-footer-guard: clamp(180px, 24vh, 360px);
+  padding-bottom: calc(var(--chat-footer-guard) + 1.5rem);
+  scroll-padding-bottom: var(--chat-footer-guard);
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.chat-scroll-region::after {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  height: 1.5rem;
+}
+
+.usermsg-sofiapro {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 130% !important;
+  color: #fcfbfa;
+}
+
+.userresponse-sofiapro {
+  font-family: "Sofia Pro", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 140%;
+  color: #1d1b19;
+}
+
+.addordionHeading {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 800;
+  font-style: Bold;
+  font-size: 14px;
+  line-height: 125%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+}
+.chatContent {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+}
+
+.chatResponseHeading {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 400;
+  font-style: Bold;
+  font-size: 14px;
+  line-height: 125%;
+  letter-spacing: 0%;
+}
+.wmde-markdown {
+  background: transparent;
+  color: var(--chat-md-text);
+}
+
+.wmde-markdown p,
+.wmde-markdown li,
+.wmde-markdown td,
+.wmde-markdown th,
+.wmde-markdown span {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: var(--chat-md-text);
+}
+
+.wmde-markdown h1,
+.wmde-markdown h2,
+.wmde-markdown h3,
+.wmde-markdown h4,
+.wmde-markdown h5,
+.wmde-markdown h6 {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  font-style: Semi Bold;
+  line-height: 125%;
+  letter-spacing: 0%;
+  color: var(--chat-md-strong);
+}
+
+.wmde-markdown code,
+.wmde-markdown pre {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 400;
+  font-style: Light;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: var(--chat-md-strong);
+  background: color-mix(
+    in srgb,
+    var(--chat-md-text) 8%,
+    var(--chat-md-surface)
+  );
+  border-radius: 8px;
+}
+
+.wmde-markdown strong,
+.wmde-markdown h2,
+.wmde-markdown h3,
+.wmde-markdown h4 {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 800;
+  font-style: Bold;
+  font-size: 14px;
+  line-height: 125%;
+  letter-spacing: 0%;
+  color: var(--chat-md-strong);
+}
+
+.wmde-markdown blockquote {
+  font-family: "Sofia Pro", sans-serif;
+  font-weight: 800;
+  font-style: Bold;
+  font-size: 14px;
+  line-height: 125%;
+  letter-spacing: 0%;
+  border-left: 3px solid var(--chat-md-muted);
+  color: var(--chat-md-muted);
+  background: color-mix(
+    in srgb,
+    var(--chat-md-surface) 90%,
+    var(--chat-md-text)
+  );
+}
+
+@media (max-width: 640px) {
+  .chat-message-text,
+  .chat-message-rich,
+  .wmde-markdown {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .chat-touch-button {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .chat-input {
+    font-size: 0.95rem !important;
+    line-height: 1.55 !important;
+  }
+  .chat-input::-webkit-scrollbar {
+    display: none;
+  }
+}

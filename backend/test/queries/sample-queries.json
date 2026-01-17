@@ -1,0 +1,83 @@
+{
+  "spantree_vlan_issue": {
+    "dataCollectionNeeded": true,
+    "answer": {
+      "service_queries": [
+        {
+          "service_type": "jira",
+          "query_params": {
+            "jql": {
+              "query": "summary ~ \"SPANTREE-2-RECV_PVID_ERR\" OR description ~ \"VLAN mismatch\" OR summary ~ \"trunk ports\" OR labels = \"network-instability\"",
+              "fields": ["summary", "description", "status", "priority", "assignee", "created", "updated", "components", "labels"],
+              "max_results": 10
+            }
+          }
+        },
+        {
+          "service_type": "datadog",
+          "query_params": {
+            "logs": {
+              "query": "SPANTREE-2-RECV_PVID_ERR OR \"VLAN mismatch\" OR \"trunk ports\" OR \"network instability\"",
+              "time_range": {
+                "from": 1693440000000,
+                "to": 1693526400000
+              },
+              "limit": 50,
+              "sort": "desc"
+            }
+          }
+        }
+      ]
+    }
+  },
+  
+  "specific_jira_ticket": {
+    "dataCollectionNeeded": true,
+    "answer": {
+      "service_queries": [
+        {
+          "service_type": "jira",
+          "query_params": {
+            "jql": {
+              "query": "key = \"SPANTREE-2\" OR summary ~ \"RECV_PVID_ERR\"",
+              "fields": ["summary", "description", "status", "priority", "assignee", "created", "updated", "resolution", "resolutiondate", "components", "labels", "reporter"],
+              "max_results": 5
+            }
+          }
+        }
+      ]
+    }
+  },
+  
+  "network_vlan_issues": {
+    "dataCollectionNeeded": true,
+    "answer": {
+      "service_queries": [
+        {
+          "service_type": "jira",
+          "query_params": {
+            "jql": {
+              "query": "(summary ~ \"VLAN\" OR description ~ \"VLAN\") AND (summary ~ \"mismatch\" OR description ~ \"mismatch\" OR summary ~ \"trunk\" OR description ~ \"trunk\") AND created >= -30d ORDER BY created DESC",
+              "fields": ["key", "summary", "description", "status", "priority", "assignee", "created", "components"],
+              "max_results": 20
+            }
+          }
+        },
+        {
+          "service_type": "datadog",
+          "query_params": {
+            "logs": {
+              "query": "service:networking AND (VLAN OR trunk OR spanning-tree OR PVID) AND (error OR mismatch OR instability)",
+              "time_range": {
+                "from": 1691107200000,
+                "to": 1693785600000
+              },
+              "limit": 100,
+              "sort": "desc"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

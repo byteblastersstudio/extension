@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Query Tester</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        h1 { margin: 0 0 8px 0; color: #1a1a1a; font-size: 28px; }
+        h2 { margin: 0 0 16px 0; color: #2c3e50; font-size: 20px; }
+        p { margin: 0; color: #6c757d; font-size: 16px; }
+        
+        #queryInput {
+            width: 100%;
+            height: 200px;
+            padding: 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        #queryInput:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+        
+        .button-group {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 100px;
+        }
+        .button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .button.primary { background-color: #007bff; color: white; }
+        .button.primary:hover:not(:disabled) { background-color: #0056b3; }
+        .button.secondary { background-color: #6c757d; color: white; }
+        .button.secondary:hover:not(:disabled) { background-color: #545b62; }
+        .button.info { background-color: #17a2b8; color: white; }
+        .button.info:hover:not(:disabled) { background-color: #117a8b; }
+        
+        .result-area {
+            min-height: 200px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+        .placeholder {
+            color: #6c757d;
+            font-style: italic;
+            text-align: center;
+            padding: 40px 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .result-area.success { background-color: #d4edda; border-color: #c3e6cb; color: #155724; }
+        .result-area.error { background-color: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        .result-area.info { background-color: #d1ecf1; border-color: #bee5eb; color: #0c5460; }
+        .loading { opacity: 0.7; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 LLM Query Tester</h1>
+        <p>Paste your dummy LLM query and test it with real handlers</p>
+    </div>
+
+    <div class="container">
+        <h2>Input LLM Query</h2>
+        <textarea id="queryInput" placeholder="Paste your LLM query JSON here...
+
+Example:
+{
+  &quot;dataCollectionNeeded&quot;: true,
+  &quot;answer&quot;: {
+    &quot;service_queries&quot;: [
+      {
+        &quot;service_type&quot;: &quot;datadog&quot;,
+        &quot;query_params&quot;: {
+          &quot;logs&quot;: {
+            &quot;query&quot;: &quot;ERROR&quot;,
+            &quot;limit&quot;: 10
+          }
+        }
+      }
+    ]
+  }
+}"></textarea>
+        
+        <div class="button-group">
+            <button id="testBtn" class="button primary">Test Query</button>
+            <button id="sampleBtn" class="button secondary">Load Sample</button>
+            <button id="clearBtn" class="button secondary">Clear</button>
+            <button id="statusBtn" class="button info">Check Status</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Test Results</h2>
+        <div id="results" class="result-area">
+            <div class="placeholder">No results yet. Test a query above.</div>
+        </div>
+    </div>
+
+    <script src="testPage.js"></script>
+</body>
+</html>
